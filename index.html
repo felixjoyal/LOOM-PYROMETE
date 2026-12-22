@@ -105,6 +105,34 @@
         </div>
       </section>
 
+      <!-- Level Complete Overlay -->
+      <section id="levelCompleteScreen" class="ui-overlay hidden" aria-label="Level Completed">
+        <div class="menu-panel">
+          <div class="title-crest">
+            <span class="crest-line"></span>
+            <span class="crest-tag" id="lcTag">HEARTH STABILIZED</span>
+            <span class="crest-line"></span>
+          </div>
+
+          <h2 class="panel-heading" id="lcHeading">Level 1 Completed!</h2>
+          <p class="game-description" id="lcSummary">
+            Score: 0 • Regulations: 0 • Mistakes: 0 • Warnings: 0
+          </p>
+
+          <nav class="menu-buttons" aria-label="Level Complete Actions">
+            <button id="btnContinueLevel2" class="arcade-btn arcade-btn--primary" type="button">
+              Continue to Level 2 →
+            </button>
+            <button id="btnReplayLevel" class="arcade-btn" type="button">
+              Replay Level
+            </button>
+            <button id="btnMenuFromComplete" class="arcade-btn arcade-btn--subtle" type="button">
+              Main Menu
+            </button>
+          </nav>
+        </div>
+      </section>
+
       <!-- Exit Message Overlay -->
       <section id="exitScreen" class="ui-overlay hidden" aria-label="Exit Screen">
         <div class="menu-panel">
