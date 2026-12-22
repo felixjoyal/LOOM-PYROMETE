@@ -7,10 +7,18 @@
 }
 
 :root {
-  --bg-loft-dark: #16100c;
-  --bg-loft-mid: #231912;
-  --frame-brass: #b88a44;
-  --frame-shadow: rgba(0, 0, 0, 0.65);
+  --bg-loft-dark: #140e0a;
+  --bg-loft-mid: #241912;
+  --frame-brass: #c49245;
+  --frame-brass-bright: #f0c97d;
+  --panel-bg: rgba(24, 15, 10, 0.84);
+  --text-parchment: #f6ead4;
+  --text-muted: rgba(246, 234, 212, 0.78);
+  --amber: #e89b3c;
+  --crimson: #d64545;
+  --cobalt: #4a8fe7;
+  --verdigris: #45b39d;
+  --shadow-deep: rgba(0, 0, 0, 0.7);
 }
 
 html,
@@ -18,12 +26,12 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, var(--bg-loft-mid), var(--bg-loft-dark) 75%);
+  background: radial-gradient(circle at 50% 35%, var(--bg-loft-mid), var(--bg-loft-dark) 78%);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: Georgia, "Times New Roman", serif;
-  color: #f3e6cf;
+  color: var(--text-parchment);
 }
 
 .stage-wrapper {
@@ -35,17 +43,350 @@ body {
   padding: 12px;
 }
 
-#gameCanvas {
-  display: block;
+.game-frame {
+  position: relative;
   width: 100%;
   height: 100%;
   max-width: calc((100vh - 24px) * (16 / 9));
   max-height: calc((100vw - 24px) * (9 / 16));
   aspect-ratio: 16 / 9;
   border: 2px solid var(--frame-brass);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 64px var(--shadow-deep),
+    0 0 0 1px rgba(255, 224, 166, 0.16) inset;
+  background: #1b130e;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Overlay & Panels
+   --------------------------------------------------------------------------- */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
+  background: radial-gradient(circle at 50% 42%, rgba(20, 12, 8, 0.32), rgba(10, 6, 4, 0.72));
+  backdrop-filter: blur(2.5px);
+  transition: opacity 0.25s ease;
+}
+
+.ui-overlay.hidden {
+  display: none;
+}
+
+.menu-panel {
+  width: min(560px, 92%);
+  padding: clamp(18px, 3.6vw, 38px) clamp(20px, 4vw, 44px);
+  background: var(--panel-bg);
+  border: 2px solid rgba(196, 146, 69, 0.85);
+  border-radius: 10px;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(232, 155, 60, 0.14),
+    inset 0 0 0 1px rgba(255, 232, 184, 0.15);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 2vh, 20px);
+}
+
+.menu-panel--wide {
+  width: min(680px, 94%);
+}
+
+.title-crest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+}
+
+.crest-line {
+  height: 1px;
+  flex: 1;
+  max-width: 72px;
+  background: linear-gradient(90deg, transparent, var(--frame-brass), transparent);
+}
+
+.crest-tag {
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: clamp(0.62rem, 1.1vw, 0.78rem);
+  letter-spacing: 0.22em;
+  color: var(--frame-brass-bright);
+  text-transform: uppercase;
+}
+
+.game-title {
+  font-size: clamp(1.9rem, 4.4vw, 3.35rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  color: var(--text-parchment);
+  text-shadow:
+    0 3px 0 #4d2f16,
+    0 0 22px rgba(232, 155, 60, 0.48);
+}
+
+.game-title span {
+  color: var(--amber);
+}
+
+.panel-heading {
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  letter-spacing: 0.06em;
+  color: var(--frame-brass-bright);
+  text-shadow: 0 2px 12px rgba(232, 155, 60, 0.35);
+}
+
+.game-description {
+  font-size: clamp(0.84rem, 1.45vw, 1.02rem);
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+
+/* ---------------------------------------------------------------------------
+   Arcade Buttons
+   --------------------------------------------------------------------------- */
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.4vh, 13px);
+  width: min(280px, 90%);
+  margin-top: 2px;
+}
+
+.arcade-btn {
+  appearance: none;
+  cursor: pointer;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: clamp(0.86rem, 1.4vw, 1.02rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: clamp(9px, 1.45vh, 13px) 22px;
+  color: var(--text-parchment);
+  background: linear-gradient(180deg, #4b311f 0%, #2f1e13 100%);
+  border: 2px solid var(--frame-brass);
   border-radius: 6px;
   box-shadow:
-    0 20px 60px var(--frame-shadow),
-    0 0 0 1px rgba(255, 224, 166, 0.14) inset;
-  background: #1b130e;
+    0 4px 0 #1c1009,
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 228, 178, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+
+.arcade-btn:hover {
+  border-color: var(--frame-brass-bright);
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #1c1009,
+    0 12px 24px rgba(232, 155, 60, 0.24),
+    inset 0 1px 0 rgba(255, 238, 200, 0.38);
+}
+
+.arcade-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #1c1009,
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.arcade-btn:focus-visible {
+  outline: 2px solid var(--frame-brass-bright);
+  outline-offset: 3px;
+}
+
+.arcade-btn--primary {
+  color: #1f1208;
+  background: linear-gradient(180deg, #f3c46b 0%, #d4882e 100%);
+  border-color: #ffe2a4;
+  box-shadow:
+    0 4px 0 #6e3f10,
+    0 10px 24px rgba(232, 155, 60, 0.35),
+    inset 0 1px 0 rgba(255, 250, 235, 0.65);
+}
+
+.arcade-btn--primary:hover {
+  box-shadow:
+    0 6px 0 #6e3f10,
+    0 14px 28px rgba(232, 155, 60, 0.52),
+    inset 0 1px 0 rgba(255, 250, 235, 0.8);
+}
+
+.arcade-btn--subtle {
+  background: linear-gradient(180deg, #32231a 0%, #211610 100%);
+  border-color: rgba(196, 146, 69, 0.55);
+}
+
+/* ---------------------------------------------------------------------------
+   Filament Legend
+   --------------------------------------------------------------------------- */
+.filament-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 240, 210, 0.45);
+}
+
+.swatch--amber {
+  background: var(--amber);
+  box-shadow: 0 0 10px rgba(232, 155, 60, 0.7);
+}
+
+.swatch--crimson {
+  background: var(--crimson);
+  box-shadow: 0 0 10px rgba(214, 69, 69, 0.7);
+}
+
+.swatch--cobalt {
+  background: var(--cobalt);
+  box-shadow: 0 0 10px rgba(74, 143, 231, 0.7);
+}
+
+.swatch--verdigris {
+  background: var(--verdigris);
+  box-shadow: 0 0 10px rgba(69, 179, 157, 0.7);
+}
+
+/* ---------------------------------------------------------------------------
+   Level Selection Cards
+   --------------------------------------------------------------------------- */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+  width: 100%;
+  margin: 4px 0 6px;
+}
+
+.level-card {
+  appearance: none;
+  cursor: pointer;
+  text-align: left;
+  padding: clamp(14px, 2.2vw, 22px);
+  border-radius: 8px;
+  border: 2px solid rgba(196, 146, 69, 0.72);
+  background: linear-gradient(160deg, rgba(66, 42, 26, 0.92), rgba(30, 19, 13, 0.95));
+  color: var(--text-parchment);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.level-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--frame-brass-bright);
+  box-shadow: 0 12px 28px rgba(232, 155, 60, 0.25);
+}
+
+.level-card:active {
+  transform: translateY(1px);
+}
+
+.level-badge {
+  align-self: flex-start;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(74, 143, 231, 0.22);
+  border: 1px solid rgba(74, 143, 231, 0.65);
+  color: #a9ceff;
+}
+
+.level-badge--gold {
+  background: rgba(232, 155, 60, 0.2);
+  border-color: rgba(240, 201, 125, 0.75);
+  color: var(--frame-brass-bright);
+}
+
+.level-name {
+  font-size: clamp(1.02rem, 1.9vw, 1.32rem);
+  font-weight: 700;
+}
+
+.level-meta {
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: clamp(0.76rem, 1.25vw, 0.88rem);
+  color: var(--text-muted);
+}
+
+.level-action {
+  margin-top: 6px;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+}
+
+/* ---------------------------------------------------------------------------
+   How to Play List
+   --------------------------------------------------------------------------- */
+.instructions-list {
+  list-style: none;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: clamp(0.84rem, 1.4vw, 0.98rem);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.instructions-list li {
+  padding: 8px 12px;
+  border-left: 3px solid var(--frame-brass);
+  background: rgba(255, 232, 188, 0.05);
+  border-radius: 0 6px 6px 0;
+}
+
+.instructions-list strong {
+  color: var(--text-parchment);
+}
+
+kbd {
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-size: 0.85em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #3a271a;
+  border: 1px solid var(--frame-brass);
+  color: var(--frame-brass-bright);
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive Tweaks
+   --------------------------------------------------------------------------- */
+@media (max-width: 620px) {
+  .level-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-panel {
+    gap: 10px;
+  }
 }

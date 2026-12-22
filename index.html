@@ -8,7 +8,117 @@
 </head>
 <body>
   <main class="stage-wrapper" aria-label="Loom Pyrometer game stage">
-    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+    <div class="game-frame">
+      <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+      <!-- Main Menu Overlay -->
+      <section id="mainMenu" class="ui-overlay" aria-label="Main Menu">
+        <div class="menu-panel">
+          <div class="title-crest">
+            <span class="crest-line"></span>
+            <span class="crest-tag">TAPESTRY LOFT ARCADE</span>
+            <span class="crest-line"></span>
+          </div>
+
+          <h1 class="game-title">LOOM <span>PYROMETER</span></h1>
+
+          <p class="game-description">
+            Regulate glowing kiln temperatures inside a traditional tapestry weaving loft
+            by matching filament colors with your shuttle-weft pyrometer.
+          </p>
+
+          <nav class="menu-buttons" aria-label="Menu Options">
+            <button id="btnPlay" class="arcade-btn arcade-btn--primary" type="button">
+              Play Game
+            </button>
+            <button id="btnHowToPlay" class="arcade-btn" type="button">
+              How to Play
+            </button>
+            <button id="btnExit" class="arcade-btn arcade-btn--subtle" type="button">
+              Exit
+            </button>
+          </nav>
+
+          <div class="filament-legend" aria-hidden="true">
+            <span class="swatch swatch--amber"></span>
+            <span class="swatch swatch--crimson"></span>
+            <span class="swatch swatch--cobalt"></span>
+            <span class="swatch swatch--verdigris"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Level Selection Overlay -->
+      <section id="levelSelectScreen" class="ui-overlay hidden" aria-label="Level Selection">
+        <div class="menu-panel menu-panel--wide">
+          <div class="title-crest">
+            <span class="crest-line"></span>
+            <span class="crest-tag">SELECT YOUR HEARTH</span>
+            <span class="crest-line"></span>
+          </div>
+
+          <h2 class="panel-heading">Choose a Level</h2>
+
+          <div class="level-grid">
+            <button class="level-card" type="button" data-level-index="0">
+              <span class="level-badge">LEVEL 1</span>
+              <span class="level-name">Apprentice Hearth</span>
+              <span class="level-meta">3 Kilns • Amber, Crimson, Cobalt</span>
+              <span class="level-action">Enter Loom →</span>
+            </button>
+
+            <button class="level-card" type="button" data-level-index="1">
+              <span class="level-badge level-badge--gold">LEVEL 2</span>
+              <span class="level-name">Master Tapestry Kiln</span>
+              <span class="level-meta">4 Kilns • Full Filament Spectrum</span>
+              <span class="level-action">Enter Loom →</span>
+            </button>
+          </div>
+
+          <button id="btnBackFromLevels" class="arcade-btn arcade-btn--subtle" type="button">
+            ← Back to Menu
+          </button>
+        </div>
+      </section>
+
+      <!-- How to Play Overlay -->
+      <section id="howToPlayScreen" class="ui-overlay hidden" aria-label="How to Play">
+        <div class="menu-panel menu-panel--wide">
+          <div class="title-crest">
+            <span class="crest-line"></span>
+            <span class="crest-tag">WEAVER'S GUIDE</span>
+            <span class="crest-line"></span>
+          </div>
+
+          <h2 class="panel-heading">How to Play</h2>
+
+          <ul class="instructions-list">
+            <li><strong>Move the Shuttle:</strong> Use <kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> Arrow Keys to glide along the weft rail.</li>
+            <li><strong>Match Filaments:</strong> Align the shuttle's glowing filament color with each kiln aperture to regulate its heat.</li>
+            <li><strong>Watch the Pyrometer:</strong> Keep every kiln inside its target temperature band before the tapestry overheats.</li>
+            <li><strong>Quick Preview:</strong> While in the loft, press <kbd>1</kbd> or <kbd>2</kbd> to switch levels, or <kbd>Esc</kbd> to return to the menu.</li>
+          </ul>
+
+          <button id="btnBackFromHelp" class="arcade-btn" type="button">
+            ← Back to Menu
+          </button>
+        </div>
+      </section>
+
+      <!-- Exit Message Overlay -->
+      <section id="exitScreen" class="ui-overlay hidden" aria-label="Exit Screen">
+        <div class="menu-panel">
+          <h2 class="panel-heading">Kilns Banked</h2>
+          <p class="game-description">
+            Thanks for visiting the Loom Pyrometer loft. You can safely close this tab
+            or return to the main menu anytime.
+          </p>
+          <button id="btnReturnFromExit" class="arcade-btn arcade-btn--primary" type="button">
+            Return to Menu
+          </button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script src="game.js"></script>
